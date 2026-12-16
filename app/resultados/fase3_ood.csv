@@ -1,0 +1,5 @@
+Caso,Árbol de Decisión,Random Forest,SVM (RBF)
+"Empresa recién creada, sin historial (fachada potencial)",0.132,0.158,0.067
+Valores extremos fuera del rango de entrenamiento,0.831,0.78,0.346
+"Penalidades absurdas (1000 penalidades, S/ 10 mil millones)",0.916,0.94,0.346
+Valores negativos imposibles (error de captura),0.132,0.137,ERROR: ValueError

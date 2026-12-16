@@ -1,0 +1,134 @@
+{
+ "max_depth": 4,
+ "svm_C": 1,
+ "svm_gamma": "scale",
+ "num": [
+  "N_PERSONAS",
+  "N_SOCIOS",
+  "N_REPRESENTANTES",
+  "N_ORGANOS",
+  "PCT_EXTRANJEROS",
+  "ANTIGUEDAD_ANIOS",
+  "MAX_EMPRESAS_POR_PERSONA",
+  "N_VINCULOS_SANCIONADOS",
+  "N_PENALIDADES",
+  "MONTO_PENALIDADES",
+  "N_CONTRATOS_PENALIZADOS"
+ ],
+ "cat": [
+  "FORMA_SOCIETARIA"
+ ],
+ "sparsity": {
+  "N_PERSONAS": 0.0,
+  "N_SOCIOS": 0.012,
+  "N_REPRESENTANTES": 0.0,
+  "N_ORGANOS": 0.0,
+  "PCT_EXTRANJEROS": 0.954,
+  "ANTIGUEDAD_ANIOS": 0.0,
+  "MAX_EMPRESAS_POR_PERSONA": 0.567,
+  "N_VINCULOS_SANCIONADOS": 0.956,
+  "N_PENALIDADES": 0.974,
+  "MONTO_PENALIDADES": 0.974,
+  "N_CONTRATOS_PENALIZADOS": 0.974
+ },
+ "n_train": 21976,
+ "n_test": 5494,
+ "curva_profundidad": [
+  {
+   "max_depth": 2,
+   "f1_train": 0.4465,
+   "f1_val": 0.4417
+  },
+  {
+   "max_depth": 3,
+   "f1_train": 0.4741,
+   "f1_val": 0.4684
+  },
+  {
+   "max_depth": 4,
+   "f1_train": 0.497,
+   "f1_val": 0.4926
+  },
+  {
+   "max_depth": 5,
+   "f1_train": 0.4985,
+   "f1_val": 0.4936
+  },
+  {
+   "max_depth": 6,
+   "f1_train": 0.5013,
+   "f1_val": 0.494
+  },
+  {
+   "max_depth": 7,
+   "f1_train": 0.5013,
+   "f1_val": 0.4881
+  },
+  {
+   "max_depth": 8,
+   "f1_train": 0.5068,
+   "f1_val": 0.4834
+  },
+  {
+   "max_depth": 9,
+   "f1_train": 0.5129,
+   "f1_val": 0.4844
+  },
+  {
+   "max_depth": 10,
+   "f1_train": 0.5193,
+   "f1_val": 0.4828
+  },
+  {
+   "max_depth": 11,
+   "f1_train": 0.5201,
+   "f1_val": 0.4773
+  },
+  {
+   "max_depth": 12,
+   "f1_train": 0.5227,
+   "f1_val": 0.4712
+  },
+  {
+   "max_depth": 13,
+   "f1_train": 0.5261,
+   "f1_val": 0.4727
+  },
+  {
+   "max_depth": 14,
+   "f1_train": 0.5292,
+   "f1_val": 0.4672
+  },
+  {
+   "max_depth": 15,
+   "f1_train": 0.5363,
+   "f1_val": 0.4688
+  }
+ ],
+ "svm_grid": [
+  {
+   "params": "{'clf__C': 0.1, 'clf__gamma': 'scale'}",
+   "mean_test_score": "0.47590883154845526"
+  },
+  {
+   "params": "{'clf__C': 0.1, 'clf__gamma': 0.1}",
+   "mean_test_score": "0.47381536954385456"
+  },
+  {
+   "params": "{'clf__C': 1, 'clf__gamma': 'scale'}",
+   "mean_test_score": "0.47959499012201423"
+  },
+  {
+   "params": "{'clf__C': 1, 'clf__gamma': 0.1}",
+   "mean_test_score": "0.4794201138095236"
+  },
+  {
+   "params": "{'clf__C': 10, 'clf__gamma': 'scale'}",
+   "mean_test_score": "0.4611258054562472"
+  },
+  {
+   "params": "{'clf__C': 10, 'clf__gamma': 0.1}",
+   "mean_test_score": "0.4635634124273387"
+  }
+ ]
+}

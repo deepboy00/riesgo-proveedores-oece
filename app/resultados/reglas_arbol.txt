@@ -1,0 +1,43 @@
+|--- ANTIGUEDAD_ANIOS <= 7.63
+|   |--- N_PENALIDADES <= 0.50
+|   |   |--- MAX_EMPRESAS_POR_PERSONA <= 0.50
+|   |   |   |--- ANTIGUEDAD_ANIOS <= 4.63
+|   |   |   |   |--- class: 0
+|   |   |   |--- ANTIGUEDAD_ANIOS >  4.63
+|   |   |   |   |--- class: 0
+|   |   |--- MAX_EMPRESAS_POR_PERSONA >  0.50
+|   |   |   |--- N_VINCULOS_SANCIONADOS <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- N_VINCULOS_SANCIONADOS >  0.50
+|   |   |   |   |--- class: 1
+|   |--- N_PENALIDADES >  0.50
+|   |   |--- N_PERSONAS <= 1.50
+|   |   |   |--- class: 1
+|   |   |--- N_PERSONAS >  1.50
+|   |   |   |--- ANTIGUEDAD_ANIOS <= 3.41
+|   |   |   |   |--- class: 1
+|   |   |   |--- ANTIGUEDAD_ANIOS >  3.41
+|   |   |   |   |--- class: 1
+|--- ANTIGUEDAD_ANIOS >  7.63
+|   |--- MAX_EMPRESAS_POR_PERSONA <= 0.50
+|   |   |--- ANTIGUEDAD_ANIOS <= 9.67
+|   |   |   |--- MONTO_PENALIDADES <= 602.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- MONTO_PENALIDADES >  602.50
+|   |   |   |   |--- class: 1
+|   |   |--- ANTIGUEDAD_ANIOS >  9.67
+|   |   |   |--- MONTO_PENALIDADES <= 242.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- MONTO_PENALIDADES >  242.50
+|   |   |   |   |--- class: 1
+|   |--- MAX_EMPRESAS_POR_PERSONA >  0.50
+|   |   |--- N_VINCULOS_SANCIONADOS <= 0.50
+|   |   |   |--- MONTO_PENALIDADES <= 201.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- MONTO_PENALIDADES >  201.50
+|   |   |   |   |--- class: 1
+|   |   |--- N_VINCULOS_SANCIONADOS >  0.50
+|   |   |   |--- N_ORGANOS <= 1.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- N_ORGANOS >  1.50
+|   |   |   |   |--- class: 1
