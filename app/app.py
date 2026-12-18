@@ -92,21 +92,21 @@ header[data-testid="stHeader"] { background: transparent; }
 section[data-testid="stSidebar"] { background: var(--side); border-right: 1px solid var(--borde); }
 section[data-testid="stSidebar"] [data-testid="stSidebarContent"] { overflow: hidden !important; }
 section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: .2rem; padding-bottom: .5rem; }
-section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] { gap: .45rem; }
-section[data-testid="stSidebar"] .stButton button { justify-content: flex-start !important; padding: .35rem .8rem;
+section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] { gap: .7rem; }
+section[data-testid="stSidebar"] .stButton button { justify-content: flex-start !important; padding: .45rem .9rem;
         background: var(--card); border: 1px solid var(--borde); font-size: .86rem; min-height: 2.2rem; }
 section[data-testid="stSidebar"] .stButton button > div, section[data-testid="stSidebar"] .stButton button > div > span { justify-content: flex-start !important; width: 100%; text-align: left; }
 section[data-testid="stSidebar"] .stButton button p { text-align: left; }
 section[data-testid="stSidebar"] .stButton button:hover { border-color: var(--acc); color: var(--acc); }
-.brand { display:flex; gap:10px; align-items:center; margin: 0 0 10px 0; }
+.brand { display:flex; gap:10px; align-items:center; margin: 0 0 6px 0; }
 .brand .logo { width:34px; height:34px; border-radius:9px; background: linear-gradient(135deg,#2563EB,#60A5FA);
                display:flex; align-items:center; justify-content:center; }
 .brand .t1 { font-weight:700; font-size:1rem; line-height:1.1; }
 .brand .t2 { color: var(--mut); font-size:.75rem; }
-.side-h { color: var(--mut); font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:8px 0 2px; }
-.legend { display:flex; flex-direction:column; gap:5px; font-size:.84rem; }
+.side-h { color: var(--mut); font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:18px 0 2px; }
+.legend { display:flex; flex-direction:column; gap:9px; font-size:.84rem; margin-top:8px; }
 .legend span.d { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:8px; }
-.side-foot { color: var(--mut); font-size:.72rem; line-height:1.35; margin-top: 6px; }
+.side-foot { color: var(--mut); font-size:.72rem; line-height:1.45; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--borde); }
 .side-foot a { color: var(--acc); }
 
 .topbar { display:flex; align-items:center; gap:14px; background: var(--hero);
