@@ -1,0 +1,13 @@
+Modelo,Real,Predicho,N
+Árbol de Decisión,No sancionado,No sancionado,3248
+Árbol de Decisión,No sancionado,Sancionado,1147
+Árbol de Decisión,Sancionado,No sancionado,410
+Árbol de Decisión,Sancionado,Sancionado,689
+Random Forest,No sancionado,No sancionado,3180
+Random Forest,No sancionado,Sancionado,1215
+Random Forest,Sancionado,No sancionado,389
+Random Forest,Sancionado,Sancionado,710
+SVM (RBF),No sancionado,No sancionado,2960
+SVM (RBF),No sancionado,Sancionado,1435
+SVM (RBF),Sancionado,No sancionado,325
+SVM (RBF),Sancionado,Sancionado,774
