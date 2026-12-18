@@ -35,19 +35,68 @@ def ico(nombre, size=16, color="currentColor", sw=2):
             f'style="vertical-align:-0.18em;flex-shrink:0">{_P[nombre]}</svg>')
 
 
-# ----------------------------------------------------------------------------- estilos (dark)
+# ----------------------------------------------------------------------------- tema (oscuro / claro)
+with st.sidebar:
+    st.markdown(f'<div class="brand"><div class="logo">{ico("scale", 19, "#fff")}</div>'
+                '<div><div class="t1">Riesgo de Proveedores</div><div class="t2">Caso 3 · Aplicación ML · OECE</div></div></div>',
+                unsafe_allow_html=True)
+    OSCURO = st.toggle(":material/dark_mode: Modo oscuro", value=True, key="dark")
+
+PAL = (dict(bg="#0B1220", side="#0E1729", card="#111A2E", card2="#16223B", inp="#16223B", borde="#22314F",
+            txt="#E2E8F0", txt2="#CBD5E1", fuerte="#F1F5F9", mut="#8EA0BF", acc="#60A5FA", code="#BFDBFE",
+            rojo="#F87171", ambar="#FBBF24", verde="#34D399", grid="#1E2A44", dom="#334155",
+            hero="linear-gradient(120deg,#0F1D3A 0%,#13284F 55%,#1D3F7A 100%)",
+            mod=["#60A5FA", "#34D399", "#FBBF24"])
+       if OSCURO else
+       dict(bg="#F4F7FB", side="#FFFFFF", card="#FFFFFF", card2="#EEF3FA", inp="#F8FAFC", borde="#DCE4EF",
+            txt="#0F172A", txt2="#334155", fuerte="#0B1220", mut="#64748B", acc="#2563EB", code="#1E3A8A",
+            rojo="#DC2626", ambar="#D97706", verde="#059669", grid="#E5EBF3", dom="#CBD5E1",
+            hero="linear-gradient(120deg,#E8F0FE 0%,#DCE8FD 55%,#C7DBFB 100%)",
+            mod=["#2563EB", "#059669", "#D97706"]))
+
+st.markdown(f"""<style>:root {{ --bg:{PAL['bg']}; --side:{PAL['side']}; --card:{PAL['card']}; --card2:{PAL['card2']};
+  --inp:{PAL['inp']}; --borde:{PAL['borde']}; --txt:{PAL['txt']}; --txt2:{PAL['txt2']}; --fuerte:{PAL['fuerte']};
+  --mut:{PAL['mut']}; --acc:{PAL['acc']}; --code:{PAL['code']}; --rojo:{PAL['rojo']}; --ambar:{PAL['ambar']};
+  --verde:{PAL['verde']}; --hero:{PAL['hero']}; }}</style>""", unsafe_allow_html=True)
+
+if not OSCURO:
+    st.markdown("""<style>
+[data-testid="stApp"], [data-testid="stHeader"], [data-testid="stBottomBlockContainer"] { background: var(--bg) !important; color: var(--txt) !important; }
+[data-testid="stApp"] p, [data-testid="stApp"] li, [data-testid="stApp"] label, [data-testid="stApp"] h1,
+[data-testid="stApp"] h2, [data-testid="stApp"] h3, [data-testid="stApp"] h4, [data-testid="stCaptionContainer"] { color: var(--txt); }
+[data-testid="stCaptionContainer"] p { color: var(--mut) !important; }
+[data-baseweb="input"], [data-baseweb="input"] > div, [data-baseweb="input"] input, [data-baseweb="select"] > div,
+[data-testid="stNumberInputContainer"] { background: var(--inp) !important; color: var(--txt) !important; border-color: var(--borde) !important; }
+[data-testid="stNumberInputStepDown"], [data-testid="stNumberInputStepUp"] { background: var(--inp) !important; color: var(--txt2) !important; }
+[data-baseweb="popover"] ul, [data-baseweb="popover"] li { background: var(--card) !important; color: var(--txt) !important; }
+[data-baseweb="tab-list"] button p { color: var(--txt2); }
+[data-baseweb="tab-list"] button[aria-selected="true"] p { color: var(--acc); }
+[data-testid="stSidebar"] .stButton button { color: var(--txt) !important; }
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] label { color: var(--txt) !important; }
+div[role="dialog"] { background: var(--card) !important; color: var(--txt) !important; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-color: var(--borde) !important; }
+[data-testid="stSliderThumbValue"], [data-testid="stSliderTickBar"] { color: var(--txt2) !important; }
+[data-testid="stApp"], [data-testid="stSidebar"], .brand .t1, .legend, .risk, .step, .mrow, .kpi, .card, .howto { color: var(--txt); }
+[data-testid="stApp"] input, [data-testid="stApp"] textarea { color: var(--txt) !important; -webkit-text-fill-color: var(--txt) !important; }
+[data-testid="stSelectbox"] [role="group"] { background: var(--inp) !important; border-color: var(--borde) !important; color: var(--txt) !important; }
+[data-testid="stSelectbox"] svg, [data-testid="stTooltipIcon"] svg, [data-testid="stTooltipHoverTarget"] svg { color: var(--mut) !important; }
+[role="listbox"], [role="option"] { background: var(--card) !important; color: var(--txt) !important; }
+[role="option"]:hover, [role="option"][data-focused] { background: var(--card2) !important; }
+[data-testid="stSidebarCollapseButton"] svg, [data-testid="stBaseButton-headerNoPadding"] svg { color: var(--mut) !important; }
+</style>""", unsafe_allow_html=True)
+
 st.markdown("""
 <style>
-:root { --bg:#0B1220; --card:#111A2E; --card2:#16223B; --borde:#22314F; --txt:#E2E8F0; --mut:#8EA0BF;
-        --acc:#60A5FA; --acc2:#3B82F6; }
 .block-container { padding-top: 3.2rem; padding-bottom: 1rem; max-width: 1280px; }
 header[data-testid="stHeader"] { background: transparent; }
-section[data-testid="stSidebar"] { background: #0E1729; border-right: 1px solid var(--borde); }
+section[data-testid="stSidebar"] { background: var(--side); border-right: 1px solid var(--borde); }
 section[data-testid="stSidebar"] [data-testid="stSidebarContent"] { overflow: hidden !important; }
 section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: .2rem; padding-bottom: .5rem; }
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] { gap: .45rem; }
-section[data-testid="stSidebar"] .stButton button { justify-content: flex-start; padding: .35rem .8rem;
+section[data-testid="stSidebar"] .stButton button { justify-content: flex-start !important; padding: .35rem .8rem;
         background: var(--card); border: 1px solid var(--borde); font-size: .86rem; min-height: 2.2rem; }
+section[data-testid="stSidebar"] .stButton button > div, section[data-testid="stSidebar"] .stButton button > div > span { justify-content: flex-start !important; width: 100%; text-align: left; }
+section[data-testid="stSidebar"] .stButton button p { text-align: left; }
 section[data-testid="stSidebar"] .stButton button:hover { border-color: var(--acc); color: var(--acc); }
 .brand { display:flex; gap:10px; align-items:center; margin: 0 0 10px 0; }
 .brand .logo { width:34px; height:34px; border-radius:9px; background: linear-gradient(135deg,#2563EB,#60A5FA);
@@ -60,14 +109,14 @@ section[data-testid="stSidebar"] .stButton button:hover { border-color: var(--ac
 .side-foot { color: var(--mut); font-size:.72rem; line-height:1.35; margin-top: 6px; }
 .side-foot a { color: var(--acc); }
 
-.topbar { display:flex; align-items:center; gap:14px; background: linear-gradient(120deg,#0F1D3A 0%,#13284F 55%,#1D3F7A 100%);
+.topbar { display:flex; align-items:center; gap:14px; background: var(--hero);
           border:1px solid var(--borde); border-radius:14px; padding:14px 20px; }
 .topbar .logo { width:44px; height:44px; border-radius:11px; background: rgba(96,165,250,.15);
                 display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.topbar h1 { font-size:1.35rem; margin:0; padding:0; color:#F1F5F9; line-height:1.2; }
+.topbar h1 { font-size:1.35rem; margin:0; padding:0; color:var(--fuerte) !important; line-height:1.2; }
 .topbar p { margin:2px 0 0 0; color: var(--mut); font-size:.86rem; }
 .pills { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
-.pill { display:inline-flex; gap:5px; align-items:center; font-size:.72rem; color:#CBD5E1; padding:2px 9px;
+.pill { display:inline-flex; gap:5px; align-items:center; font-size:.72rem; color:var(--txt2); padding:2px 9px;
         border-radius:999px; background: rgba(148,163,184,.10); border:1px solid rgba(148,163,184,.18); }
 
 .sec { display:flex; gap:7px; align-items:center; font-size:.74rem; font-weight:700; letter-spacing:.07em;
@@ -75,23 +124,23 @@ section[data-testid="stSidebar"] .stButton button:hover { border-color: var(--ac
 div[data-testid="stForm"] { background: var(--card); border:1px solid var(--borde) !important; border-radius:14px;
        padding: 14px 18px 16px; }
 div[data-testid="stForm"] div[data-testid="stVerticalBlock"] { gap: .55rem; }
-div[data-testid="stForm"] label p { font-size: .84rem; color: #CBD5E1; }
+div[data-testid="stForm"] label p { font-size: .84rem; color: var(--txt2); }
 
 .risk { border-radius: 14px; padding: 18px 22px; border:1px solid; }
 .risk .lbl { display:flex; gap:8px; align-items:center; font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color: var(--mut); }
 .risk .val { font-size: 2.4rem; font-weight: 800; line-height:1.1; margin: 6px 0 2px 0; }
-.risk .sub { font-size: .9rem; color:#CBD5E1; }
-.risk.alto { background: rgba(239,68,68,.10); border-color: rgba(239,68,68,.45); } .risk.alto .val { color:#F87171; }
-.risk.medio { background: rgba(245,158,11,.10); border-color: rgba(245,158,11,.45); } .risk.medio .val { color:#FBBF24; }
-.risk.bajo { background: rgba(16,185,129,.10); border-color: rgba(16,185,129,.45); } .risk.bajo .val { color:#34D399; }
+.risk .sub { font-size: .9rem; color:var(--txt2); }
+.risk.alto { background: rgba(239,68,68,.10); border-color: rgba(239,68,68,.45); } .risk.alto .val { color:var(--rojo); }
+.risk.medio { background: rgba(245,158,11,.10); border-color: rgba(245,158,11,.45); } .risk.medio .val { color:var(--ambar); }
+.risk.bajo { background: rgba(16,185,129,.10); border-color: rgba(16,185,129,.45); } .risk.bajo .val { color:var(--verde); }
 .bar { background: rgba(148,163,184,.18); height: 8px; border-radius: 99px; margin-top: 12px; overflow:hidden; }
 .bar > div { height:100%; border-radius:99px; }
 .step { display:flex; gap:12px; align-items:center; padding:9px 12px; border:1px solid var(--borde);
         border-radius: 10px; margin-bottom: 7px; background: var(--card); }
 .step .n { flex: 0 0 24px; height:24px; border-radius:7px; background: rgba(96,165,250,.16); color: var(--acc);
            font-weight:700; font-size:.78rem; display:flex; align-items:center; justify-content:center; }
-.step .t { font-size:.88rem; color:#CBD5E1; } .step .t b { color:#F1F5F9; }
-.step code { background: rgba(96,165,250,.12); color: #BFDBFE; padding: 1px 6px; border-radius: 5px; }
+.step .t { font-size:.88rem; color:var(--txt2); } .step .t b { color:var(--fuerte); }
+.step code { background: rgba(96,165,250,.12); color: var(--code); padding: 1px 6px; border-radius: 5px; }
 .mrow { display:flex; align-items:center; gap:12px; padding: 9px 0; border-bottom: 1px solid var(--borde); }
 .mrow:last-child { border-bottom: none; }
 .mrow .name { flex: 0 0 160px; font-weight:600; font-size:.9rem; }
@@ -100,7 +149,7 @@ div[data-testid="stForm"] label p { font-size: .84rem; color: #CBD5E1; }
 .mrow .fill { height:100%; border-radius:99px; }
 .mrow .pct { flex: 0 0 48px; text-align:right; font-weight:700; font-variant-numeric: tabular-nums; }
 .tag { flex: 0 0 96px; text-align:center; font-size:.7rem; font-weight:700; padding:3px 8px; border-radius:99px; letter-spacing:.04em; }
-.tag.si { background: rgba(239,68,68,.15); color:#F87171; } .tag.no { background: rgba(16,185,129,.15); color:#34D399; }
+.tag.si { background: rgba(239,68,68,.15); color:var(--rojo); } .tag.no { background: rgba(16,185,129,.15); color:var(--verde); }
 .kpi { background: var(--card); border:1px solid var(--borde); border-radius:12px; padding:12px 14px; }
 .kpi .h { display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:.92rem; margin-bottom:8px; }
 .kpi .badge { font-size:.68rem; font-weight:700; padding:2px 8px; border-radius:99px; }
@@ -109,7 +158,11 @@ div[data-testid="stForm"] label p { font-size: .84rem; color: #CBD5E1; }
 .kpi .g .v { font-size:1.15rem; font-weight:700; font-variant-numeric: tabular-nums; }
 .card { background: var(--card); border:1px solid var(--borde); border-radius:12px; padding:14px 16px; height:100%; }
 .card h4 { display:flex; gap:8px; align-items:center; margin:0 0 6px 0; font-size:1rem; }
-.card p, .card li { color:#CBD5E1; font-size:.88rem; }
+.card p, .card li { color:var(--txt2); font-size:.88rem; }
+.tbl { width:100%; border-collapse:collapse; font-size:.84rem; background:var(--card); border:1px solid var(--borde); border-radius:12px; overflow:hidden; }
+.tbl th { text-align:left; color:var(--mut); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--borde); }
+.tbl td { padding:9px 12px; border-bottom:1px solid var(--borde); color:var(--txt2); font-variant-numeric:tabular-nums; }
+.tbl tr:last-child td { border-bottom:none; }
 .howto { display:flex; gap:12px; margin-bottom:12px; }
 .howto .n { flex:0 0 28px; height:28px; border-radius:8px; background: rgba(96,165,250,.16); color: var(--acc);
             font-weight:700; display:flex; align-items:center; justify-content:center; }
@@ -129,7 +182,7 @@ def cargar():
 
 modelos, FORMAS = cargar()
 arbol = modelos["Árbol de Decisión"]
-COLORES = {"Árbol de Decisión": "#60A5FA", "Random Forest": "#34D399", "SVM (RBF)": "#FBBF24"}
+COLORES = dict(zip(["Árbol de Decisión", "Random Forest", "SVM (RBF)"], PAL["mod"]))
 NOMBRES = {
     "ANTIGUEDAD_ANIOS": "Antigüedad en el RNP (años)",
     "MAX_EMPRESAS_POR_PERSONA": "Máx. otras empresas de un integrante",
@@ -196,9 +249,6 @@ def ayuda():
 
 # ----------------------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.markdown(f'<div class="brand"><div class="logo">{ico("scale", 19, "#fff")}</div>'
-                '<div><div class="t1">Riesgo de Proveedores</div><div class="t2">Caso 3 · Aplicación ML · OECE</div></div></div>',
-                unsafe_allow_html=True)
     st.markdown('<div class="side-h">Casos de ejemplo</div>', unsafe_allow_html=True)
     for nombre, (icono, _) in EJEMPLOS.items():
         st.button(nombre, icon=icono, on_click=cargar_ejemplo, args=(nombre,), width="stretch")
@@ -217,7 +267,7 @@ h1, h2 = st.columns([30, 1.4], vertical_alignment="center")
 with h1:
     st.markdown(f"""
     <div class="topbar">
-      <div class="logo">{ico("shield", 24, "#60A5FA")}</div>
+      <div class="logo">{ico("shield", 24, PAL["acc"])}</div>
       <div>
         <h1>Clasificación de idoneidad y riesgo de proveedores del Estado</h1>
         <p>Estima, antes de adjudicar, cuánto se parece un postor a los proveedores sancionados y explica por qué.</p>
@@ -275,8 +325,8 @@ with tab1:
         p = {n: float(m.predict_proba(x)[:, 1][0]) for n, m in modelos.items()}
         cls = {n: int(m.predict(x)[0]) for n, m in modelos.items()}
         pa = p["Árbol de Decisión"]
-        nivel, css, col = (("ALTO", "alto", "#F87171") if pa >= 0.66 else
-                           ("MEDIO", "medio", "#FBBF24") if pa >= 0.5 else ("BAJO", "bajo", "#34D399"))
+        nivel, css, col = (("ALTO", "alto", PAL["rojo"]) if pa >= 0.66 else
+                           ("MEDIO", "medio", PAL["ambar"]) if pa >= 0.5 else ("BAJO", "bajo", PAL["verde"]))
         accion = {"alto": "Revisión documental exhaustiva antes de adjudicar.",
                   "medio": "Verificar antecedentes y vínculos societarios.",
                   "bajo": "Sin alertas: continuar el procedimiento regular."}[css]
@@ -343,10 +393,10 @@ ESC_COLOR = alt.Scale(domain=list(COLORES), range=list(COLORES.values()))
 def _cfg(ch, h=340):
     return (ch.properties(height=h).configure(background="transparent")
             .configure_view(strokeWidth=0)
-            .configure_axis(labelColor="#94A3B8", titleColor="#CBD5E1", gridColor="#1E2A44", domainColor="#334155",
+            .configure_axis(labelColor=PAL["mut"], titleColor=PAL["txt2"], gridColor=PAL["grid"], domainColor=PAL["dom"],
                             labelFontSize=11, titleFontSize=12)
-            .configure_legend(labelColor="#CBD5E1", titleColor="#CBD5E1", orient="bottom", labelFontSize=12)
-            .configure_title(color="#E2E8F0", fontSize=14, anchor="start"))
+            .configure_legend(labelColor=PAL["txt2"], titleColor=PAL["txt2"], orient="bottom", labelFontSize=12)
+            .configure_title(color=PAL["txt"], fontSize=14, anchor="start"))
 
 
 with tab2:
@@ -390,11 +440,13 @@ with tab2:
                         axis=alt.Axis(values=[0.001, 0.01, 0.1, 1, 10, 100, 1000], format="~g")),
                 x2=alt.datum(0.001),
                 color=alt.Color("Modelo:N", scale=ESC_COLOR, legend=None),
-                opacity=alt.Opacity("Tiempo:N", scale=alt.Scale(range=[1, .45]), title=None),
+                opacity=alt.Opacity("Tiempo:N", scale=alt.Scale(range=[1, .45]), title=None, legend=alt.Legend(columns=1)),
                 tooltip=["Modelo", "Tiempo", alt.Tooltip("Segundos:Q", format=".3f")])
             st.altair_chart(_cfg(ch.properties(title="Complejidad temporal")), width="stretch", theme=None)
-        st.dataframe(res.style.format({c: "{:.4f}" for c in res.select_dtypes("number").columns}),
-                     hide_index=True, width="stretch")
+        cab = "".join(f"<th>{c}</th>" for c in res.columns)
+        fil = "".join("<tr>" + "".join(f"<td>{v:.4f}</td>" if isinstance(v, float) else f"<td>{v}</td>" for v in r)
+                      + "</tr>" for r in res.itertuples(index=False))
+        st.markdown(f'<table class="tbl"><thead><tr>{cab}</tr></thead><tbody>{fil}</tbody></table>', unsafe_allow_html=True)
     with g2:
         roc = pd.read_csv(RES / "roc_puntos.csv")
         auc = dict(zip(res.Modelo, res["ROC-AUC"]))
@@ -404,7 +456,7 @@ with tab2:
             x=alt.X("FPR:Q", title="Tasa de falsos positivos"), y=alt.Y("TPR:Q", title="Tasa de verdaderos positivos"),
             color=alt.Color("Leyenda:N", scale=esc, title=None),
             tooltip=["Modelo", alt.Tooltip("FPR:Q", format=".3f"), alt.Tooltip("TPR:Q", format=".3f")])
-        diag = alt.Chart(pd.DataFrame({"x": [0, 1], "y": [0, 1]})).mark_line(strokeDash=[5, 5], color="#475569").encode(
+        diag = alt.Chart(pd.DataFrame({"x": [0, 1], "y": [0, 1]})).mark_line(strokeDash=[5, 5], color=PAL["dom"]).encode(
             x="x:Q", y="y:Q")
         st.altair_chart(_cfg((lineas + diag).properties(title="Curvas ROC en el conjunto de prueba"), 420),
                         width="stretch", theme=None)
@@ -417,9 +469,10 @@ with tab2:
             base = alt.Chart(d).encode(x=alt.X("Predicho:N", title="Predicho", axis=alt.Axis(labelAngle=0)),
                                        y=alt.Y("Real:N", title="Real"))
             heat = base.mark_rect(cornerRadius=6).encode(
-                color=alt.Color("Pct:Q", scale=alt.Scale(range=["#16223B", COLORES[n]]), legend=None),
+                color=alt.Color("Pct:Q", scale=alt.Scale(range=[PAL["card2"], COLORES[n]]), legend=None),
                 tooltip=["Real", "Predicho", "N", alt.Tooltip("Pct:Q", format=".1%")])
-            txt = base.mark_text(fontSize=16, fontWeight="bold", color="#F8FAFC").encode(text="N:Q")
+            txt = base.mark_text(fontSize=16, fontWeight="bold").encode(
+                text="N:Q", color=alt.condition("datum.Pct > 0.45", alt.value("#FFFFFF"), alt.value(PAL["txt"])))
             col.altair_chart(_cfg((heat + txt).properties(title=n), 280), width="stretch", theme=None)
         st.caption("Filas: clase real. Columnas: clase predicha. El color indica el porcentaje de cada fila.")
     with g4:
@@ -460,7 +513,7 @@ with tab2:
                 y=alt.Y(f"{met}:Q", scale=alt.Scale(zero=False), title=met),
                 color=alt.Color("Modelo:N", scale=ESC_COLOR, title=None),
                 tooltip=["Modelo", "Porcentaje", alt.Tooltip(f"{met}:Q", format=".3f")])
-            rule = alt.Chart(pd.DataFrame({"x": [30]})).mark_rule(strokeDash=[4, 4], color="#64748B").encode(x="x:Q")
+            rule = alt.Chart(pd.DataFrame({"x": [30]})).mark_rule(strokeDash=[4, 4], color=PAL["mut"]).encode(x="x:Q")
             col.altair_chart(_cfg((ln + rule).properties(title=f"Degradación progresiva · {met}"), 300),
                              width="stretch", theme=None)
         st.caption("La SVM colapsa con datos fuera de rango (AUC 0,61); Random Forest es el más estable en conjunto.")
@@ -486,5 +539,5 @@ with tab3:
     for fila in (tarjetas[:2], tarjetas[2:]):
         cols = st.columns(2, gap="medium")
         for col, (ic, tit, body) in zip(cols, fila):
-            col.markdown(f'<div class="card"><h4>{ico(ic, 18, "#60A5FA")} {tit}</h4>{body}</div>', unsafe_allow_html=True)
+            col.markdown(f'<div class="card"><h4>{ico(ic, 18, PAL["acc"])} {tit}</h4>{body}</div>', unsafe_allow_html=True)
         st.write("")
